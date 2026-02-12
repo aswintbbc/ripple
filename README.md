@@ -2,17 +2,17 @@
 
 A fully functional, pure Dart Flutter plugin that provides a global water ripple (ink ripple) effect when the user taps anywhere in the app.
 
-![Global Ripple Demo](<img src="https://github.com/aswintbbc/ripple/screenshots/screen_record.gif?raw=true" width="30%" alt="logo" />)
+<img src="https://github.com/aswintbbc/ripple/blob/main/screenshots/screen_record.gif?raw=true" width="30%" alt="logo" />
 
 This package works by wrapping your application in a provider that listens for global taps and renders ripples in an overlay-like stack, without interfering with your app's gestures.
 
 ## Features
 
-*   **Global Layout**: Taps anywhere in the app trigger a ripple.
-*   **Highly Optimized**: Uses a single `Ticker` and `CustomPainter` to manage multiple ripples efficiently.
-*   **Zero Interference**: Uses `IgnorePointer` and transparent hit testing to ensure your app's buttons and gestures work perfectly.
-*   **Customizable**: Control color, radius, duration, and curve.
-*   **Cross-Platform**: Works on Android, iOS, Web, Windows, macOS, and Linux.
+- **Global Layout**: Taps anywhere in the app trigger a ripple.
+- **Highly Optimized**: Uses a single `Ticker` and `CustomPainter` to manage multiple ripples efficiently.
+- **Zero Interference**: Uses `IgnorePointer` and transparent hit testing to ensure your app's buttons and gestures work perfectly.
+- **Customizable**: Control color, radius, duration, and curve.
+- **Cross-Platform**: Works on Android, iOS, Web, Windows, macOS, and Linux.
 
 ## Installation
 
@@ -42,9 +42,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // 1. Create the controller
     final rippleController = GlobalRippleController();
-    
+
     // 2. Configure default settings (Optional)
-    rippleController.defaultIsRippleColor = Colors.blue.withOpacity(0.2); 
+    rippleController.defaultIsRippleColor = Colors.blue.withOpacity(0.2);
     rippleController.defaultRadius = 100.0;
     rippleController.defaultDuration = const Duration(milliseconds: 600);
 
@@ -68,8 +68,8 @@ You can also trigger ripples programmatically using the controller:
 
 ```dart
 rippleController.addRipple(
-    Offset(100, 100), 
-    color: Colors.red.withOpacity(0.5), 
+    Offset(100, 100),
+    color: Colors.red.withOpacity(0.5),
     radius: 50
 );
 ```
@@ -80,7 +80,8 @@ rippleController.addRipple(
 No. The tap listener uses `HitTestBehavior.translucent` and lets events pass through. The visual ripple layer is wrapped in `IgnorePointer`.
 
 **Does it work with Dialogs?**
-Yes, but since standard Dialogs are pushed to the Navigator's Overlay (which is above the `MaterialApp`'s child), ripples might appear *behind* the dialog backdrop if you wrap `MaterialApp`. The taps are still detected globally.
+Yes, but since standard Dialogs are pushed to the Navigator's Overlay (which is above the `MaterialApp`'s child), ripples might appear _behind_ the dialog backdrop if you wrap `MaterialApp`. The taps are still detected globally.
 
 ## License
+
 MIT
