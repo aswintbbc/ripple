@@ -17,6 +17,7 @@ class GlobalRippleController extends ChangeNotifier {
       Colors.blue.withOpacity(0.2); // ignore: deprecated_member_use
   double defaultRadius = 100.0;
   Duration defaultDuration = const Duration(milliseconds: 600);
+  RippleStyle defaultStyle = RippleStyle.fill;
 
   /// Adds a new ripple at the specified [position].
   void addRipple(
@@ -24,6 +25,7 @@ class GlobalRippleController extends ChangeNotifier {
     Color? color,
     double? radius,
     Duration? duration,
+    RippleStyle? style,
   }) {
     if (_isDisposed) return;
 
@@ -36,6 +38,7 @@ class GlobalRippleController extends ChangeNotifier {
         maxRadius: radius ?? defaultRadius,
         duration: duration ?? defaultDuration,
         startTimeMs: now,
+        style: style ?? defaultStyle,
       ),
     );
 
@@ -54,6 +57,13 @@ class GlobalRippleController extends ChangeNotifier {
 
   void setTicker(TickerProvider provider) {
     _ticker = provider.createTicker(_onTick);
+  }
+
+  /// Disposes the current ticker if active.
+  /// Should be called when the TickerProvider (e.g. GlobalRippleProvider) is disposed.
+  void disposeTicker() {
+    _ticker?.dispose();
+    _ticker = null;
   }
 
   void _onTick(Duration elapsed) {

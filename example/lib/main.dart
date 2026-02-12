@@ -2,38 +2,54 @@ import 'package:flutter/material.dart';
 import 'package:global_ripple/global_ripple.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const DemoApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class DemoApp extends StatefulWidget {
+  const DemoApp({super.key});
+
+  @override
+  State<DemoApp> createState() => _DemoAppState();
+}
+
+class _DemoAppState extends State<DemoApp> {
+  final GlobalRippleController _controller = GlobalRippleController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Default to Material (Fill) style initially
+    _controller.defaultIsRippleColor =
+        Colors.blueAccent.withOpacity(0.15); // ignore: deprecated_member_use
+    _controller.defaultRadius = 80.0;
+    _controller.defaultDuration = const Duration(milliseconds: 1000);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Create the controller.
-    // In a real app, you might want to keep this in a singleton or provider if you need
-    // to change settings dynamically from anywhere.
-    final rippleController = GlobalRippleController();
-
-    // Custom settings for the demo
-    rippleController.defaultIsRippleColor =
-        Colors.blueAccent.withOpacity(0.15); // ignore: deprecated_member_use
-    rippleController.defaultRadius = 80.0;
-    rippleController.defaultDuration = const Duration(milliseconds: 1000);
-
     return GlobalRippleProvider(
-      controller: rippleController,
+      controller: _controller,
       child: MaterialApp(
         title: 'Global Ripple Demo',
-        theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: true),
-        home: const MyHomePage(),
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+          useMaterial3: true,
+        ),
+        home: MyHomePage(controller: _controller),
       ),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
+  final GlobalRippleController controller;
+  const MyHomePage({super.key, required this.controller});
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -41,6 +57,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
+  bool _isWaterRipple = false;
 
   void _incrementCounter() {
     setState(() {
@@ -48,62 +65,96 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
+  void _toggleRippleStyle() {
+    setState(() {
+      _isWaterRipple = !_isWaterRipple;
+      widget.controller.defaultStyle =
+          _isWaterRipple ? RippleStyle.stroke : RippleStyle.fill;
+
+      // Update color and duration for water effect to look better
+      if (_isWaterRipple) {
+        widget.controller.defaultIsRippleColor =
+            Colors.white.withOpacity(0.2); // ignore: deprecated_member_use
+        widget.controller.defaultDuration = const Duration(milliseconds: 2000);
+      } else {
+        widget.controller.defaultIsRippleColor = Colors.blueAccent
+            .withOpacity(0.15); // ignore: deprecated_member_use
+        widget.controller.defaultDuration = const Duration(milliseconds: 1000);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Global Ripple Demo')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'Tap anywhere to see the ripple!',
-              style: TextStyle(fontSize: 18),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                // This button confirms that taps pass through the ripple layer.
-                _incrementCounter();
-              },
-              child: const Text('Tap Me (Pass-through check)'),
-            ),
-            const SizedBox(height: 20),
-            // Example of a dialog to show it works there too (if overlay is correct)
-            // Note: with the current `GlobalRippleProvider` wrapping `MaterialApp`,
-            // ripples will show BEHIND dialogs because Dialogs are pushed to the Navigator's Overlay
-            // which sits *above* the MaterialApp's child.
-            // The user requirement "works globally" usually implies "over everything".
-            // To fix this, in the example we can show how to integration deeper or accept this limitation.
-            // Actually, `Listener` at the top of stack captures tap which is fine.
-            // But visually, the ripple `CustomPaint` is in the stack *below* the Navigator (and its Overlay).
-            // So ripples might appear under the dialog backdrop.
-            OutlinedButton(
-              onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (c) => AlertDialog(
-                    title: const Text("Dialog Test"),
-                    content: const Text(
-                      "Tap outside. Does ripple show? It might be behind the dim barrier.",
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(c),
-                        child: const Text("Close"),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: const Text('Global Ripple Demo'),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF6dd5ed), Color(0xFF2193b0)],
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Text(
+                'Current Style: ${_isWaterRipple ? "Water (Stroke)" : "Material (Fill)"}',
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              Switch(
+                value: _isWaterRipple,
+                onChanged: (value) => _toggleRippleStyle(),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Tap anywhere to see the ripple!',
+                style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                '$_counter',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () {
+                  _incrementCounter();
+                },
+                child: const Text('Tap Me (Pass-through check)'),
+              ),
+              const SizedBox(height: 20),
+              OutlinedButton(
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (c) => AlertDialog(
+                      title: const Text("Dialog Test"),
+                      content: const Text(
+                        "Tap outside. Does ripple show?",
                       ),
-                    ],
-                  ),
-                );
-              },
-              child: const Text("Show Dialog"),
-            ),
-          ],
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(c),
+                          child: const Text("Close"),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                child: const Text("Show Dialog"),
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(

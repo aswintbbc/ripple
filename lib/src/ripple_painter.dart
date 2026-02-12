@@ -25,11 +25,38 @@ class RipplePainter extends CustomPainter {
       // ignore: deprecated_member_use
       final paintColor = ripple.color.withOpacity(opacity.clamp(0.0, 1.0));
 
-      final paint = Paint()
-        ..color = paintColor
-        ..style = PaintingStyle.fill; // Or stroke for a ring effect
+      final paint = Paint()..color = paintColor;
 
-      canvas.drawCircle(ripple.position, currentRadius.toDouble(), paint);
+      if (ripple.style == RippleStyle.stroke) {
+        paint.style = PaintingStyle.stroke;
+
+        // Draw main wave
+        paint.strokeWidth = 4.0 * (1.0 - easeProgress);
+        canvas.drawCircle(ripple.position, currentRadius.toDouble(), paint);
+
+        // Draw second wave (echo)
+        final radius2 = currentRadius * 0.75;
+        if (radius2 > 0) {
+          final opacity2 = opacity * 0.7; // Faint echo
+          // ignore: deprecated_member_use
+          paint.color = ripple.color.withOpacity(opacity2.clamp(0.0, 1.0));
+          paint.strokeWidth = 3.0 * (1.0 - easeProgress);
+          canvas.drawCircle(ripple.position, radius2.toDouble(), paint);
+        }
+
+        // Draw third wave (echo)
+        final radius3 = currentRadius * 0.5;
+        if (radius3 > 0) {
+          final opacity3 = opacity * 0.4; // Fainter echo
+          // ignore: deprecated_member_use
+          paint.color = ripple.color.withOpacity(opacity3.clamp(0.0, 1.0));
+          paint.strokeWidth = 2.0 * (1.0 - easeProgress);
+          canvas.drawCircle(ripple.position, radius3.toDouble(), paint);
+        }
+      } else {
+        paint.style = PaintingStyle.fill;
+        canvas.drawCircle(ripple.position, currentRadius.toDouble(), paint);
+      }
     }
   }
 

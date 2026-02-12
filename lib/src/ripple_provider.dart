@@ -26,6 +26,12 @@ class _GlobalRippleProviderState extends State<GlobalRippleProvider>
   }
 
   @override
+  void dispose() {
+    widget.controller.disposeTicker();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Stack(
       textDirection: TextDirection.ltr,

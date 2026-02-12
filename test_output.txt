@@ -1,0 +1,182 @@
+00:00 +0: loading /Users/aswint/Documents/projects/ripple/example/test/widget_test.dart                                                                                                                00:00 +0: Global ripple style test                                                                                                                                                                     00:01 +0: Global ripple style test                                                                                                                                                                     00:02 +0: Global ripple style test                                                                                                                                                                     00:02 +0: Global ripple style test                                                                                                                                                                     
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+pumpAndSettle timed out
+
+When the exception was thrown, this was the stack:
+#0      WidgetTester.pumpAndSettle.<anonymous closure> (package:flutter_test/src/widget_tester.dart:717:11)
+<asynchronous suspension>
+#1      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#2      main.<anonymous closure> (file:///Users/aswint/Documents/projects/ripple/example/test/widget_test.dart:34:5)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  Global ripple style test
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -1: Global ripple style test [E]                                                                                                                                                              
+  Test failed. See exception logs above.
+  The test description was: Global ripple style test
+  
+
+To run this test again: /Users/aswint/Development/flutter/bin/cache/dart-sdk/bin/dart test /Users/aswint/Documents/projects/ripple/example/test/widget_test.dart -p vm --plain-name 'Global ripple style test'
+00:02 +0 -1: Global ripple smoke test                                                                                                                                                                  00:03 +0 -1: Global ripple smoke test                                                                                                                                                                  00:03 +0 -1: Global ripple smoke test                                                                                                                                                                  
+══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+The following assertion was thrown while finalizing the widget tree:
+_GlobalRippleProviderState#fdc5c(ticker active) was disposed with an active Ticker.
+_GlobalRippleProviderState created a Ticker via its SingleTickerProviderStateMixin, but at the time
+dispose() was called on the mixin, that Ticker was still active. The Ticker must be disposed before
+calling super.dispose().
+Tickers used by AnimationControllers should be disposed by calling dispose() on the
+AnimationController itself. Otherwise, the ticker will leak.
+The offending ticker was:
+  Ticker(created by _GlobalRippleProviderState#fdc5c)
+  The stack trace when the Ticker was actually created was:
+  #0      new Ticker.<anonymous closure> (package:flutter/src/scheduler/ticker.dart:86:40)
+  #1      new Ticker (package:flutter/src/scheduler/ticker.dart:88:6)
+  #2      SingleTickerProviderStateMixin.createTicker
+  (package:flutter/src/widgets/ticker_provider.dart:215:15)
+  #3      GlobalRippleController.setTicker (package:global_ripple/src/ripple_controller.dart:59:24)
+  #4      _GlobalRippleProviderState.initState
+  (package:global_ripple/src/ripple_provider.dart:25:23)
+  #5      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5953:55)
+  #6      ComponentElement.mount (package:flutter/src/widgets/framework.dart:5796:5)
+  ...     Normal element mounting (9 frames)
+  #15     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4590:20)
+  #16     Element.updateChild (package:flutter/src/widgets/framework.dart:4053:20)
+  #17     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #18     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #19     ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+  #20     _InheritedNotifierElement.update
+  (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+  #21     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #22     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #23     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+  #24     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #25     StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+  #26     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #27     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #28     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #29     ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+  #30     _InheritedNotifierElement.update
+  (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+  #31     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #32     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #33     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+  #34     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #35     StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+  #36     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #37     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #38     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+  #39     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #40     StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+  #41     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #42     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #43     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #44     ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+  #45     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #46     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #47     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+  #48     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #49     StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+  #50     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #51     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #52     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #53     ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+  #54     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #55     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #56     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #57     ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+  #58     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #59     _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:481:16)
+  #60     _RawViewElement.update (package:flutter/src/widgets/view.dart:568:5)
+  #61     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #62     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #63     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #64     StatelessElement.update (package:flutter/src/widgets/framework.dart:5898:5)
+  #65     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #66     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+  #67     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+  #68     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #69     StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+  #70     Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+  #71     RootElement._rebuild (package:flutter/src/widgets/binding.dart:1782:16)
+  #72     RootElement.update (package:flutter/src/widgets/binding.dart:1760:5)
+  #73     RootElement.performRebuild (package:flutter/src/widgets/binding.dart:1774:7)
+  #74     Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+  #75     BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+  #76     BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+  #77     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+  #78     AutomatedTestWidgetsFlutterBinding.drawFrame
+  (package:flutter_test/src/binding.dart:1506:19)
+  #79     RendererBinding._handlePersistentFrameCallback
+  (package:flutter/src/rendering/binding.dart:495:5)
+  #80     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1434:15)
+  #81     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1347:9)
+  #82     AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure>
+  (package:flutter_test/src/binding.dart:1335:9)
+  #85     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+  #86     AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1324:27)
+  #87     WidgetTester.pumpWidget.<anonymous closure>
+  (package:flutter_test/src/widget_tester.dart:598:22)
+  #90     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+  #91     WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+  #92     main.<anonymous closure>
+  (file:///Users/aswint/Documents/projects/ripple/example/test/widget_test.dart:8:18)
+  #93     testWidgets.<anonymous closure>.<anonymous closure>
+  (package:flutter_test/src/widget_tester.dart:192:29)
+  <asynchronous suspension>
+  #94     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+  <asynchronous suspension>
+  <asynchronous suspension>
+  (elided 5 frames from dart:async and package:stack_trace)
+
+When the exception was thrown, this was the stack:
+#0      SingleTickerProviderStateMixin.dispose.<anonymous closure> (package:flutter/src/widgets/ticker_provider.dart:230:7)
+#1      SingleTickerProviderStateMixin.dispose (package:flutter/src/widgets/ticker_provider.dart:244:6)
+#2      StatefulElement.unmount (package:flutter/src/widgets/framework.dart:6033:11)
+#3      _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2117:13)
+#4      _InactiveElements._unmount.<anonymous closure> (package:flutter/src/widgets/framework.dart:2115:7)
+#5      ComponentElement.visitChildren (package:flutter/src/widgets/framework.dart:5874:14)
+#6      _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2113:13)
+#7      ListIterable.forEach (dart:_internal/iterable.dart:49:13)
+#8      _InactiveElements._unmountAll (package:flutter/src/widgets/framework.dart:2126:25)
+#9      BuildOwner.lockState (package:flutter/src/widgets/framework.dart:3020:15)
+#10     BuildOwner.finalizeTree (package:flutter/src/widgets/framework.dart:3344:7)
+#11     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:1528:19)
+#12     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#13     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1434:15)
+#14     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1347:9)
+#15     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:1432:5)
+#16     _runWidget (package:flutter/src/widgets/binding.dart:1643:7)
+#17     runApp (package:flutter/src/widgets/binding.dart:1576:3)
+#18     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1047:5)
+#21     TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1033:10)
+#22     AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1564:24)
+#23     FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+#28     withClock (package:clock/src/default.dart:52:10)
+#29     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+#34     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+#35     AutomatedTestWidgetsFlutterBinding.runTest (package:flutter_test/src/binding.dart:1561:15)
+#36     testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:184:24)
+#37     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:242:19)
+<asynchronous suspension>
+#38     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:240:7)
+<asynchronous suspension>
+#39     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:282:9)
+<asynchronous suspension>
+(elided 10 frames from dart:async)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +0 -2: Global ripple smoke test [E]                                                                                                                                                              
+  Test failed. See exception logs above.
+  The test description was: Global ripple smoke test
+  
+
+To run this test again: /Users/aswint/Development/flutter/bin/cache/dart-sdk/bin/dart test /Users/aswint/Documents/projects/ripple/example/test/widget_test.dart -p vm --plain-name 'Global ripple smoke test'
+00:03 +0 -2: Some tests failed.                                                                                                                                                                        

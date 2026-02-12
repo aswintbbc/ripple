@@ -1,12 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:example/main.dart';
+// ignore: avoid_relative_lib_imports
+import '../lib/main.dart';
 import 'package:global_ripple/global_ripple.dart';
 
 void main() {
+  testWidgets('Global ripple style test', (WidgetTester tester) async {
+    await tester.pumpWidget(const DemoApp());
+
+    // Find the GlobalRippleProvider
+    final providerFinder = find.byType(GlobalRippleProvider);
+    final GlobalRippleProvider provider = tester.widget(providerFinder);
+
+    // Initial state: Default style should be fill (Material)
+    expect(provider.controller.defaultStyle, equals(RippleStyle.fill));
+
+    // Tap to add a ripple
+    await tester.tapAt(const Offset(400, 300));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 10));
+
+    // Verify ripple added with fill style
+    expect(provider.controller.ripples.length, equals(1));
+    expect(provider.controller.ripples.first.style, equals(RippleStyle.fill));
+
+    // Wait for the ripple correctly before toggling
+    await tester.runAsync(() async {
+      await Future.delayed(const Duration(milliseconds: 1200));
+    });
+    await tester.pump();
+
+    // Toggle to Water style
+    await tester.tap(find.byType(Switch));
+    // Use manual pump instead of pumpAndSettle to avoid timeouts with DateTime.now animations
+    await tester.pump();
+    await tester
+        .pump(const Duration(milliseconds: 500)); // Wait for switch animation
+
+    // Tap to add another ripple
+    await tester.tapAt(const Offset(400, 300));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 10));
+
+    // Verify new ripple has stroke style
+    // Note: older ripple might still be there or gone depending on duration.
+    // Let's check the last added ripple.
+    expect(provider.controller.ripples.last.style, equals(RippleStyle.stroke));
+  });
+
   testWidgets('Global ripple smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const DemoApp());
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

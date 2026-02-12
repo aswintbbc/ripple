@@ -2,7 +2,7 @@
 
 A fully functional, pure Dart Flutter plugin that provides a global water ripple (ink ripple) effect when the user taps anywhere in the app.
 
-![Global Ripple Demo](/Users/aswint/.gemini/antigravity/brain/53e6380f-aaa4-43d7-aad3-0d1ea14a4cc9/mobile_ripple_demo_1770274674574.webp)
+![Global Ripple Demo](<img src="https://github.com/aswintbbc/ripple/screenshots/screen_record.gif?raw=true" width="30%" alt="logo" />)
 
 This package works by wrapping your application in a provider that listens for global taps and renders ripples in an overlay-like stack, without interfering with your app's gestures.
 
