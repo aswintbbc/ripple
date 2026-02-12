@@ -1,3 +1,7 @@
+## 1.0.2
+
+- Fixed image display issue in README.md.
+
 ## 1.0.1
 
 - Updated documentation and repository links.
